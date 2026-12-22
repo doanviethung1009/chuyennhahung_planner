@@ -2,7 +2,7 @@
 
 Roadmap: [`PHASES.md`](PHASES.md) · Tồn đọng: [`backlog.md`](backlog.md) · Deploy: [`DEPLOY-STATUS.md`](DEPLOY-STATUS.md)
 
-Cập nhật: 2026-11-21, `main` @ `47d9a76` (sau PR #208); đồng bộ lần bốn theo quyết định core-first.
+Cập nhật: 2026-12-22, đối chiếu `main` @ `64b0a4f` (merge #252 ngày 2026-12-01); giữ quyết định core-first. Lần trước: 2026-11-21, `47d9a76` sau #208.
 
 ## Nguồn chính cho từng loại trạng thái
 | Cần biết | Xem |
@@ -15,6 +15,17 @@ Cập nhật: 2026-11-21, `main` @ `47d9a76` (sau PR #208); đồng bộ lần b
 | Bằng chứng | PR, `.claude/contracts/handoff/`, `.claude/reports/` |
 
 ## Hiện tại
+
+**Đối chiếu Native 2026-12-22 (bổ sung lên checkpoint 21/11):** GitHub main `64b0a4f`, các check `build`, `e2e`, `verify`, `plan`, `deploy` đều success ở SHA đó. Đây là bằng chứng GitHub, không phải xác minh production/host hay mọi cổng acceptance.
+
+- **WEB-3 đã có code** (#216, `4810f6d`, 14 smoke Playwright theo ADR 0032); CI e2e main success. Không ghi WEB-3 chưa triển khai nữa; kiểm lại phạm vi trên SHA mới, smoke manual, security/QC và CORE-8 vẫn NOT RUN trong lượt này.
+- **Phase 04/05:** member map trong My Trips (ADR 0031, #210), hardening share map #212, My Trips tabs/search/filter/sort #243/#244/#250, view mặc định và archive E2E #241. #216 thêm smoke core. Giữ Phase 04 Partial: trip route map P04-3 khác member map; Owner cần quyết định đúng phạm vi. Không đánh dấu P05-7..11 done toàn bộ chỉ vì title PR.
+- **Phase 07:** P07-20 có CORE-11 #189 theo checkpoint trước; #245 dashboard nối reports/restrictions/content/integrity, #247 place draft/published/archived (ADR 0035 accepted #249), #251 destination selector, #252 lỗi tạo place/slug. Phase 07 còn In progress, P07-21/MFA và kiểm bảo mật/luồng quản trị mới cần đối chiếu. #254 mở, conflict, phụ thuộc #253 đóng không merge; #252 đã xử lý phần lỗi/slug liên quan. Rà diff và tái hiện phần số tiếng Việt còn thiếu trước khi đề nghị đóng hoặc rebase; không merge #254 mù.
+- **Phase 10:** 10.1–10.7 Done theo contract, gần đóng nhưng không coi CI là /sec-check hoặc /qc-check. Public story/review allow-lists #221/#223 đã merge; member-map hardening #212 đã merge, độc lập security sau sửa và nginx/dev smoke vẫn cần bằng chứng. Phase 11 Designed (ADR 0025/P11-D1/D2 cần Owner chốt), không tự mở phase.
+- **WEB/UX:** #232 ghi nhận kiểm UXS-0 (một số B còn NOT RUN), #236 loading/error, #240 navigation, #222 reference 34 tỉnh và #225/#228/#231/#234 lọc theo tỉnh, ADR 0034 accepted #235. Không đưa vào “Core Product Complete” khi chưa tái đánh giá CORE-8.
+- **Next (đề xuất, Owner review):** 1) đồng bộ bằng chứng và rà #254; 2) kiểm quyền/unpublish/archive P07-21, member-map token và publish status; 3) WEB-3 smoke latest/dev, QC/security và chạy lại CORE-8; 4) nếu đủ gate, đánh giá đóng 07/10, hỏi D10/P11-D1/D2 và P04-3; 5) Phase 09 backup/restore, Terms, secrets, data thật, target deployment/rollback. Phase06/08(media thật, analytics)/12–15 giữ deferred, không triển khai AI/affiliate/social/production trong công việc docs này. Bảo mật/sao lưu có thể chuẩn bị sớm, không làm thao tác phá hủy.
+
+**Lịch sử checkpoint 21/11 (giữ để đối chiếu; các ghi nhận WEB-3/P07-20 cũ được thay bởi phần bổ sung phía trên):**
 - **Ưu tiên (chủ dự án chốt 2026-11-18): hoàn thiện chức năng lõi trước** — UI, API, Database, CMS, Data và các luồng end-to-end. **DEFERRED:** Phase 06 (AI Planner, Affiliate), P08-4 (Analytics), Phase 12, 13 (Vlog), 14 (Social Engagement), 15; media P08-1..3/P07-18 hoãn tới khi có ảnh thật. Phase ID và phạm vi giữ nguyên. P10-7 (sao lưu) và D5 Terms vẫn thuộc Phase 09.
 - **Phase đang làm:** Phase 07 (admin workspace: phần code xong, còn MFA hoãn và các việc nhỏ P07-20/21) + Phase 10 gần đóng, chưa đóng; Phase 11 được giữ; chuẩn bị CORE-8.
 - **Batch hiện tại (Phase 10):** không có batch code nào đang chạy; 10.1–10.7 DONE (`.claude/contracts/phase10-index.md`). **Batch 10.8 bị bỏ** (2026-11-18).
