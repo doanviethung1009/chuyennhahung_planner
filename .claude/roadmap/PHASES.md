@@ -7,7 +7,7 @@ Trạng thái phase hiện tại: [`CURRENT.md`](CURRENT.md). Việc tồn đọ
 [`backlog.md`](backlog.md). Trạng thái deploy từng phase:
 [`DEPLOY-STATUS.md`](DEPLOY-STATUS.md).
 
-Cập nhật lần cuối: 2026-11-18 — ưu tiên core-first (xem `CURRENT.md`, `.claude/contracts/core-completion-index.md`); `main` @ `6b35c8d`. Lần trước: 2026-11-17 — đồng bộ theo `main` @ `104278b` (chuẩn hóa roadmap: một dòng trạng thái mỗi phase, sơ đồ có Phase 10–15). Lần trước: 2026-11-16 — `main` @ `e362aea` (báo cáo
+Cập nhật lần cuối: 2026-12-22 — đối chiếu PR merge tới `main` @ `64b0a4f` (CI deploy/build/plan/e2e/verify success; không xác minh Production). Xem [CURRENT](CURRENT.md) để biết bằng chứng mới và việc còn mở. Giữ quyết định 2026-11-18 — ưu tiên core-first (xem `CURRENT.md`, `.claude/contracts/core-completion-index.md`); `main` @ `6b35c8d`. Lần trước: 2026-11-17 — đồng bộ theo `main` @ `104278b` (chuẩn hóa roadmap: một dòng trạng thái mỗi phase, sơ đồ có Phase 10–15). Lần trước: 2026-11-16 — `main` @ `e362aea` (báo cáo
 `.claude/contracts/community-platform-audit.md`; chủ dự án chốt khuyến nghị Q1–Q12 cùng ngày).
 Lần trước: 2026-11-09 (`main` @ `124868e`). Tạo lần đầu từ `main` @ `3d42707`.
 
@@ -34,13 +34,13 @@ Trạng thái: `Done` · `Partial` · `In progress` · `Designed` (có ADR/contr
 | 01 | Branding & UX | Done (còn dữ liệu chủ nhà) | — | 00 |
 | 02 | Travel Content System | Done | — | 00 |
 | 03 | Travel Planner Core | Done | — | 02 |
-| 04 | Interactive Planner UI | Partial (editor Done; `/plan-your-trip` nối vào Planner P04-2 Done, PR #172; P04-4 Done, PR #203; bản đồ riêng theo thành viên có (ADR 0029/0030); còn Planner map theo nghĩa P04-3 — owner xác nhận) | P2 | 03 |
+| 04 | Interactive Planner UI | Partial (editor Done; `/plan-your-trip` nối vào Planner P04-2 Done, PR #172; P04-4 Done, PR #203; bản đồ riêng theo thành viên có (ADR 0029/0030); member map My Trips #210/hardening #212, WEB-3 #216 code+CI success; còn trip route map theo nghĩa P04-3 — owner xác nhận) | P2 | 03 |
 | 05 | Story → Planner, My Trips & Sharing | **Done** (2026-11-16; đóng với cảnh báo, xem `CURRENT.md`) | — | 02, 03 |
 | 06 | AI Planner, Affiliate & Optimization | **Deferred** (2026-11-18, core-first) | P2 | 05, 04 (editor), 07 (phần affiliate) |
-| 07 | Admin Portal, CMS & RBAC | In progress — Done: RBAC, CMS story/place/review, shell P07-10, dashboard P07-11, create/archive P07-16, UX P07-19, audit log (qua P10-1). Audit viewer P07-13 (#157), users/roles P07-12 (#165), moderation P07-14 (#166), collections + integrity P07-15 (#168), system status P07-17 (#162), template CMS P07-6 (#169), Slug UX P07-22 (#171). Còn: MFA (hoãn), P07-20/21; P07-18 hoãn cùng media (Phase 08). Smoke trình duyệt các màn hình mới: NOT RUN | **P1** | 05 |
+| 07 | Admin Portal, CMS & RBAC | In progress — Done: RBAC, CMS story/place/review, shell P07-10, dashboard P07-11, create/archive P07-16, UX P07-19, audit log (qua P10-1). Audit viewer P07-13 (#157), users/roles P07-12 (#165), moderation P07-14 (#166), collections + integrity P07-15 (#168), system status P07-17 (#162), template CMS P07-6 (#169), Slug UX P07-22 (#171). P07-20 có CORE-11 #189; #245 dashboard, #247/#249 publish status, #251 destination selector, #252 form/slug. Còn: MFA (hoãn), P07-21 và security/QC xác minh lại; P07-18 hoãn cùng media (Phase 08). Smoke trình duyệt các màn hình mới: NOT RUN | **P1** | 05 |
 | 08 | Media Library & Analytics | Not started — Analytics (P08-4) **Deferred**, media (P08-1..3) hoãn tới khi có ảnh thật (2026-11-18) | P3 | 07 |
-| 09 | Production Readiness & Launch | Partial — dev VM + Postgres đã chạy; production Not started | P4 | 07, 08 (hoặc loại trừ có ghi lại) |
-| 10 | Community Foundations | **Gần đóng** — batch 10.1–10.7 DONE (2026-11-17); `/sec-check` và `/qc-check` PASS_WITH_WARNINGS; việc còn mở chuyển sang Phase 11/backlog (10.8 bị bỏ, 2026-11-18) | **P1** | 07 |
+| 09 | Production Readiness & Launch | Partial — dev VM + Postgres theo bằng chứng lịch sử; latest deploy CI success, production chưa xác minh | P4 | 07, 08 (hoặc loại trừ có ghi lại) |
+| 10 | Community Foundations | **Partial — gần đóng** — batch 10.1–10.7 DONE (2026-11-17); `/sec-check` và `/qc-check` PASS_WITH_WARNINGS; việc còn mở chuyển sang Phase 11/backlog (10.8 bị bỏ, 2026-11-18); security/QC mới và điều kiện đóng cần xác minh | **P1** | 07 |
 | 11 | Member Profiles & Creator Terms | Designed (đề xuất) | P1 | 10 |
 | 12 | Travel Journal & Blog (curated) | **Deferred** (2026-11-18) | P2 | 10, 11 |
 | 13 | Media Hybrid & Vlog | **Deferred** (2026-11-18) | P2 | 08, 12 |
